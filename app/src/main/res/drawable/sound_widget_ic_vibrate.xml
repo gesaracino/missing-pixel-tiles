@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (C) 2025 The Android Open Source Project
   ~
@@ -13,17 +14,12 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<!-- Adapted for Missing Pixel Tiles at a 30 dp display size. -->
+<!-- Adapted for the Missing Pixel Tiles widget. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="30dp"
-    android:height="30dp"
-    android:viewportWidth="20"
-    android:viewportHeight="20">
-  <group>
-    <clip-path
-        android:pathData="M0,0h20v20h-20z"/>
-    <path
-        android:pathData="M0,12.5V7.5H1.5V12.5H0ZM2.5,14V6H4V14H2.5ZM18.5,12.5V7.5H20V12.5H18.5ZM16,14V6H17.5V14H16ZM6.5,17C6.083,17 5.729,16.854 5.438,16.563C5.146,16.271 5,15.917 5,15.5V4.5C5,4.083 5.146,3.729 5.438,3.438C5.729,3.146 6.083,3 6.5,3H13.5C13.917,3 14.271,3.146 14.563,3.438C14.854,3.729 15,4.083 15,4.5V15.5C15,15.917 14.854,16.271 14.563,16.563C14.271,16.854 13.917,17 13.5,17H6.5Z"
-        android:fillColor="#ECDFE5"/>
-  </group>
+    android:width="@dimen/sound_widget_icon_size"
+    android:height="@dimen/sound_widget_icon_size"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <path android:fillColor="@android:color/white"
+        android:pathData="M320,840Q287,840 263.5,816.5Q240,793 240,760L240,200Q240,167 263.5,143.5Q287,120 320,120L640,120Q673,120 696.5,143.5Q720,167 720,200L720,760Q720,793 696.5,816.5Q673,840 640,840L320,840ZM640,760L640,200Q640,200 640,200Q640,200 640,200L320,200Q320,200 320,200Q320,200 320,200L320,760Q320,760 320,760Q320,760 320,760L640,760Q640,760 640,760Q640,760 640,760ZM480,320Q497,320 508.5,308.5Q520,297 520,280Q520,263 508.5,251.5Q497,240 480,240Q463,240 451.5,251.5Q440,263 440,280Q440,297 451.5,308.5Q463,320 480,320ZM0,600L0,360L80,360L80,600L0,600ZM120,680L120,280L200,280L200,680L120,680ZM880,600L880,360L960,360L960,600L880,600ZM760,680L760,280L840,280L840,680L760,680ZM320,760Q320,760 320,760Q320,760 320,760L320,760Q320,760 320,760Q320,760 320,760L320,200Q320,200 320,200Q320,200 320,200L320,200Q320,200 320,200Q320,200 320,200L320,760Z"/>
 </vector>

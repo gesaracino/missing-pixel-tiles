@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <dimen name="sound_widget_icon_size">34dp</dimen>
+
     <style name="SoundWidgetButton" parent="@android:style/Widget.Material.ImageButton">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>

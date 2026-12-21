@@ -1,12 +1,10 @@
 Sound widget icons
 Copyright (C) 2025 The Android Open Source Project
 
-https://android.googlesource.com/platform/frameworks/base/+/45034f0663f960d9ee5fb0a101a4732b71f6e2f4/packages/SystemUI/res/drawable/ic_speaker_mute.xml
-https://android.googlesource.com/platform/frameworks/base/+/45034f0663f960d9ee5fb0a101a4732b71f6e2f4/packages/SystemUI/res/drawable/ic_volume_ringer_vibrate.xml
-https://android.googlesource.com/platform/frameworks/base/+/45034f0663f960d9ee5fb0a101a4732b71f6e2f4/packages/SystemUI/res/drawable/ic_speaker_on.xml
-
-Google Material Symbols, instant_mix (Rounded)
-https://github.com/google/material-design-icons/blob/master/symbols/web/instant_mix/materialsymbolsrounded/instant_mix_24px.svg
+https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/packages/SystemUI/res/drawable/ic_notifications_off.xml
+https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/packages/SystemUI/res/drawable/ic_mobile_vibrate.xml
+https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/packages/SystemUI/res/drawable/ic_notifications_active.xml
+https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/packages/SystemUI/res/drawable/ic_tuner.xml
 
 
                                  Apache License
