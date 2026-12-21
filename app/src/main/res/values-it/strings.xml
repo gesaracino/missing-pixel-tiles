@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nfc_tile_subtitle_inactive">Off</string>
+    <string name="nfc_tile_subtitle_unavailable">Non disponibile</string>
+    <string name="sound_tile_label">Suono</string>
+    <string name="app_name">Missing Pixel Tiles</string>
+    <string name="nfc_tile_label">NFC</string>
+    <string name="nfc_tile_subtitle_active">On</string>
+    <string name="missing_pixel_tiles_activity_label">Missing Pixel Tiles</string>
+</resources>
