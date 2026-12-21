@@ -1,8 +1,8 @@
-# Missing Pixel Tiles
-
 <img src="app/src/main/ic_launcher-playstore.png" alt="Missing Pixel Tiles app icon" width="96" height="96">
 
-Missing Pixel Tiles adds sound and NFC shortcuts to NFC-capable phones running Android 16 or later. It runs without root.
+# Missing Pixel Tiles
+
+Missing Pixel Tiles adds sound and NFC shortcuts to Android. It runs without root.
 
 - **NFC Quick Settings tile** shows whether NFC is on and can toggle it after you grant permission.
 - **Sound Quick Settings tile** opens Android’s volume panel.
@@ -10,14 +10,48 @@ Missing Pixel Tiles adds sound and NFC shortcuts to NFC-capable phones running A
 
 Edit Quick Settings to add **NFC** and **Sound**. To add the widget, long-press an empty space on your home screen, open **Widgets**, and select **Sound controls** under **Missing Pixel Tiles**.
 
-## Build and install
+## Requirements
 
-Install a JDK and Android SDK Platform 36, Build Tools 36.0.0, and Platform Tools. The project has been built with JDK 25. Set `ANDROID_HOME` to your SDK directory and add its `platform-tools` directory to your `PATH`. [Android SDK setup](https://developer.android.com/about/versions/16/setup-sdk)
+- **Phone** with NFC hardware and Android 16 (API 36) or later.
+- **JDK 17** or newer supported by Gradle 9.6.0. The debug build was verified with JDK 25. [Android Gradle Plugin requirements](https://developer.android.com/build/releases/agp-9-5-0-release-notes#compatibility) · [Gradle Java compatibility](https://docs.gradle.org/current/userguide/compatibility.html#java)
+- **Android SDK Platform 36**, **Build Tools 36.0.0**, and **Platform Tools** for `adb`. [Android SDK setup](https://developer.android.com/about/versions/16/setup-sdk)
 
-Enable USB debugging on your phone, connect it, and accept the debugging prompt. From the project directory, run the commands below. [ADB setup](https://developer.android.com/tools/adb#Enabling)
+Install the SDK packages through Android Studio’s SDK Manager or use `sdkmanager` from the Android SDK Command-Line Tools. [SDK Manager commands](https://developer.android.com/tools/sdkmanager#install_packages)
+
+```sh
+sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+```
+
+## Build from source
+
+Clone the repository and enter the project directory.
+
+```sh
+git clone https://github.com/gesaracino/missing-pixel-tiles.git
+cd missing-pixel-tiles
+```
+
+Set `JAVA_HOME` to your JDK directory and `ANDROID_HOME` to your Android SDK directory. Add `platform-tools` to your `PATH` to use `adb`. The following example uses JDK 25 and the default SDK location on macOS.
+
+```sh
+export JAVA_HOME="$(/usr/libexec/java_home -F -v 25)"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+```
+
+Use the included Gradle wrapper to build the debug APK.
 
 ```sh
 ./gradlew :app:assembleDebug
+```
+
+On Windows, run `.\gradlew.bat :app:assembleDebug` from the project directory. The build writes a signed debug APK to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Install on your phone
+
+Enable USB debugging, connect your phone, and accept the debugging prompt. Then run the following from the project directory. [ADB setup](https://developer.android.com/tools/adb#Enabling)
+
+```sh
 adb devices
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
