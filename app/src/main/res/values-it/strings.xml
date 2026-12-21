@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nfc_tile_subtitle_inactive">Off</string>
+    <string name="nfc_tile_subtitle_turning_on">Attivazione in corso</string>
+    <string name="nfc_tile_subtitle_turning_off">Disattivazione in corso</string>
     <string name="nfc_tile_subtitle_unavailable">Non disponibile</string>
     <string name="sound_tile_label">Suono</string>
+    <string name="sound_widget_label">Controlli audio</string>
+    <string name="sound_widget_silent">Attiva la modalità silenziosa e Non disturbare</string>
+    <string name="sound_widget_vibrate">Attiva la modalità vibrazione</string>
+    <string name="sound_widget_normal">Attiva la suoneria</string>
+    <string name="sound_widget_volume">Apri i controlli del volume</string>
+    <string name="sound_widget_dnd_access">Consenti a Missing Pixel Tiles l’accesso a Non disturbare, poi tocca di nuovo il widget.</string>
+    <string name="sound_widget_mode_failed">Impossibile cambiare la modalità della suoneria</string>
     <string name="app_name">Missing Pixel Tiles</string>
     <string name="nfc_tile_label">NFC</string>
     <string name="nfc_tile_subtitle_active">On</string>

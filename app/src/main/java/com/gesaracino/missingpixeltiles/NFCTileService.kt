@@ -11,50 +11,48 @@ import android.nfc.NfcAdapter
 import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.text.TextUtils
 import android.util.Log
 import androidx.core.content.ContextCompat
 
 class NFCTileService : TileService() {
     private val tag: String = "NFCTileService"
-    private val broadcastReceiver: BroadcastReceiver = NFCBroadcastReceiver()
 
-    private inner class NFCBroadcastReceiver : BroadcastReceiver() {
-        private val tag: String = "NFCBroadcastReceiver"
-
+    private val broadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            Log.d(tag, "onReceive(Context, Intent); Received intent with action: ${intent.action}" )
-            if (NfcAdapter.ACTION_ADAPTER_STATE_CHANGED == intent.action) {
-                this@NFCTileService.updateTile()
-            }
+            if (intent.action != NfcAdapter.ACTION_ADAPTER_STATE_CHANGED) return
+
+            val adapterState = intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE, -1)
+            updateAdapterState(if (adapterState == -1) readAdapterState() else adapterState)
         }
     }
 
-    private fun updateTile(adapter: NfcAdapter? = NfcAdapter.getDefaultAdapter(this)) {
-        Log.d(tag, "updateTile(NfcAdapter?); Updating tile")
-        updateTile(adapter?.isEnabled)
+    // The public snapshot returns an enabled flag. Transition states arrive via broadcasts.
+    private fun readAdapterState(): Int? = when (NfcAdapter.getDefaultAdapter(this)?.isEnabled) {
+        true -> NfcAdapter.STATE_ON
+        false -> NfcAdapter.STATE_OFF
+        null -> null
     }
 
     private fun updateTile(state: Int, subtitleResourceId: Int) {
-        Log.d(tag, "updateTile(Int, Int); Updating tile with state: $state, subtitleResourceId: $subtitleResourceId")
-        qsTile?.apply {
-            this.state = state
-            this.subtitle = getText(subtitleResourceId)
-            updateTile()
-        }
+        val tile = qsTile ?: return
+        val subtitle = getText(subtitleResourceId)
+        if (tile.state == state && TextUtils.equals(tile.subtitle, subtitle)) return
+
+        tile.state = state
+        tile.subtitle = subtitle
+        tile.updateTile()
     }
 
-    private fun updateTile(state: Boolean?) {
-        Log.d(tag, "updateTile(Boolean?); Updating tile with adapter state: $state")
-        when (state) {
-            true -> {
-                updateTile(Tile.STATE_ACTIVE, R.string.nfc_tile_subtitle_active)
-            }
-            false -> {
-                updateTile(Tile.STATE_INACTIVE, R.string.nfc_tile_subtitle_inactive)
-            }
-            else -> {
-                updateTile(Tile.STATE_UNAVAILABLE, R.string.nfc_tile_subtitle_unavailable)
-            }
+    private fun updateAdapterState(adapterState: Int?) {
+        when (adapterState) {
+            NfcAdapter.STATE_ON -> updateTile(Tile.STATE_ACTIVE, R.string.nfc_tile_subtitle_active)
+            NfcAdapter.STATE_OFF -> updateTile(Tile.STATE_INACTIVE, R.string.nfc_tile_subtitle_inactive)
+            NfcAdapter.STATE_TURNING_ON ->
+                updateTile(Tile.STATE_UNAVAILABLE, R.string.nfc_tile_subtitle_turning_on)
+            NfcAdapter.STATE_TURNING_OFF ->
+                updateTile(Tile.STATE_UNAVAILABLE, R.string.nfc_tile_subtitle_turning_off)
+            else -> updateTile(Tile.STATE_UNAVAILABLE, R.string.nfc_tile_subtitle_unavailable)
         }
     }
 
@@ -67,7 +65,7 @@ class NFCTileService : TileService() {
             IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED),
             ContextCompat.RECEIVER_EXPORTED
         )
-        updateTile()
+        updateAdapterState(readAdapterState())
     }
 
     override fun onStopListening() {
@@ -83,30 +81,20 @@ class NFCTileService : TileService() {
     override fun onClick() {
         super.onClick()
         unlockAndRun {
-            if (checkSelfPermission(WRITE_SECURE_SETTINGS) == PERMISSION_GRANTED) {
-                val adapter: NfcAdapter? = NfcAdapter.getDefaultAdapter(this)
-                adapter?.apply {
-                    val state: Boolean = isEnabled
-                    val methodName = if (state) "disable" else "enable"
-                    Log.d(tag, "onClick(); Invoking NfcAdapter::$methodName()")
+            if (checkSelfPermission(WRITE_SECURE_SETTINGS) != PERMISSION_GRANTED) {
+                val intent = Intent(Settings.ACTION_NFC_SETTINGS)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+                startActivityAndCollapse(pendingIntent)
+                return@unlockAndRun
+            }
 
-                    try {
-                        val result = NfcAdapter::class.java.getMethod(methodName).invoke(adapter)
-                        Log.d(tag, "onClick(); NfcAdapter::$methodName() returned $result")
-
-                        if (result is Boolean && result) {
-                            updateTile(!state)
-                        }
-                    } catch (e: Exception) {
-                        Log.e(tag, "onClick(); Failed to invoke NfcAdapter::$methodName()", e)
-                    }
-                }
-            } else {
-                Log.d(tag, "onClick(); Opening NFC settings")
-                val i = Intent(Settings.ACTION_NFC_SETTINGS)
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                val pi = PendingIntent.getActivity(this, 0, i, PendingIntent.FLAG_IMMUTABLE)
-                startActivityAndCollapse(pi)
+            val adapter = NfcAdapter.getDefaultAdapter(this) ?: return@unlockAndRun
+            try {
+                val accepted = if (adapter.isEnabled) adapter.disable() else adapter.enable()
+                if (!accepted) Log.w(tag, "NFC adapter declined the toggle request")
+            } catch (e: RuntimeException) {
+                Log.e(tag, "Failed to request an NFC state change", e)
             }
         }
     }
