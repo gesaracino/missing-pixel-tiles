@@ -1,6 +1,8 @@
-<img src="app/src/main/ic_launcher-playstore.png" alt="Missing Pixel Tiles app icon" width="96" height="96">
+<p align="center">
+  <img src="app/src/main/ic_launcher-playstore.png" alt="Missing Pixel Tiles app icon" width="96" height="96">
+</p>
 
-# Missing Pixel Tiles
+<h1 align="center">Missing Pixel Tiles</h1>
 
 Missing Pixel Tiles adds sound and NFC shortcuts to Android. It runs without root.
 
