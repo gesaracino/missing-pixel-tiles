@@ -8,9 +8,11 @@ import android.content.Intent
 import android.media.AudioManager
 import android.widget.RemoteViews
 
-class SoundWidgetProvider : AppWidgetProvider() {
+open class SoundWidgetProvider protected constructor(private val layoutId: Int) : AppWidgetProvider() {
+    constructor() : this(R.layout.sound_widget)
+
     override fun onUpdate(context: Context, manager: AppWidgetManager, widgetIds: IntArray) {
-        val views = RemoteViews(context.packageName, R.layout.sound_widget)
+        val views = RemoteViews(context.packageName, layoutId)
         views.bindAction(context, R.id.sound_widget_silent, AudioManager.RINGER_MODE_SILENT)
         views.bindAction(context, R.id.sound_widget_vibrate, AudioManager.RINGER_MODE_VIBRATE)
         views.bindAction(context, R.id.sound_widget_normal, AudioManager.RINGER_MODE_NORMAL)
@@ -27,3 +29,5 @@ class SoundWidgetProvider : AppWidgetProvider() {
         setOnClickPendingIntent(buttonId, action)
     }
 }
+
+class VerticalSoundWidgetProvider : SoundWidgetProvider(R.layout.sound_widget_vertical)

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialLayout="@layout/sound_widget_vertical"
+    android:minHeight="202dp"
+    android:minWidth="50dp"
+    android:minResizeHeight="202dp"
+    android:previewLayout="@layout/sound_widget_vertical"
+    android:resizeMode="vertical"
+    android:targetCellHeight="3"
+    android:targetCellWidth="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

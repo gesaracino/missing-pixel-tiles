@@ -9,4 +9,9 @@
         <item name="android:scaleType">center</item>
         <item name="android:tint">@android:color/system_neutral1_50</item>
     </style>
+
+    <style name="SoundWidgetButton.Vertical">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+    </style>
 </resources>

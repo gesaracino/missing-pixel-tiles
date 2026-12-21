@@ -8,6 +8,7 @@
     <string name="nfc_tile_subtitle_unavailable">Unavailable</string>
     <string name="sound_tile_label">Sound</string>
     <string name="sound_widget_label">Sound controls</string>
+    <string name="sound_widget_vertical_label">Sound controls (vertical)</string>
     <string name="sound_widget_silent">Set silent mode and turn on Do Not Disturb</string>
     <string name="sound_widget_vibrate">Set vibrate mode</string>
     <string name="sound_widget_normal">Set normal ring mode</string>

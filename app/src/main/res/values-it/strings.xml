@@ -6,6 +6,7 @@
     <string name="nfc_tile_subtitle_unavailable">Non disponibile</string>
     <string name="sound_tile_label">Suono</string>
     <string name="sound_widget_label">Controlli audio</string>
+    <string name="sound_widget_vertical_label">Controlli audio (verticali)</string>
     <string name="sound_widget_silent">Attiva la modalità silenziosa e Non disturbare</string>
     <string name="sound_widget_vibrate">Attiva la modalità vibrazione</string>
     <string name="sound_widget_normal">Attiva la suoneria</string>

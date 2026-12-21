@@ -8,9 +8,9 @@ Missing Pixel Tiles adds sound and NFC shortcuts to Android. It runs without roo
 
 - **NFC Quick Settings tile** shows whether NFC is on and can toggle it after you grant permission.
 - **Sound Quick Settings tile** opens Android’s volume panel.
-- **Sound controls widget** is a compact 3×1 row of icons for Silent with Do Not Disturb, Vibrate, Normal, and the volume panel.
+- **Sound controls widgets** offer a 3×1 row or a 1×3 column of icons for Silent with Do Not Disturb, Vibrate, Normal, and the volume panel.
 
-Edit Quick Settings to add **NFC** and **Sound**. To add the widget, long-press an empty space on your home screen, open **Widgets**, and select **Sound controls** under **Missing Pixel Tiles**.
+Edit Quick Settings to add **NFC** and **Sound**. To add a widget, long-press an empty space on your home screen, open **Widgets**, and select **Sound controls** or **Sound controls (vertical)** under **Missing Pixel Tiles**.
 
 ## Requirements
 
